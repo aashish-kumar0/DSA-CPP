@@ -12,7 +12,7 @@ void merge(vector<int>&arr,int low, int mid, int high){
         }
         else{
             temp.push_back(arr[right]);
-            right;
+            right++;
         }
     }
     while(left<=mid){
@@ -31,7 +31,7 @@ void mergeSort(vector<int> &arr,int low, int high){
     if(low>=high){
         return;
     }
-    int mid=(low+high)/2;
+    int mid=low+(high-low)/2;
     mergeSort(arr,low,mid);
     mergeSort(arr,mid+1,high);
      merge(arr,low,mid,high);
@@ -39,11 +39,9 @@ void mergeSort(vector<int> &arr,int low, int high){
 int main(){
     vector <int> arr={3,1,2,4,1,5,2,6,4};
     int low=0;
-    int n= sizeof(arr)/sizeof(arr[0]);
+    int n= static_cast<int>(arr.size());
     int high=n-1;
-    int mid;
     mergeSort(arr,low,high);
-    merge(arr,low,mid,high);
     for(int i=0;i<n;i++){
         cout<<arr[i]<<" ";
     }
